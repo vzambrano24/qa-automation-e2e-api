@@ -12,7 +12,9 @@ class CheckoutPage {
         productPrice: '[data-test="inventory-item-price"]',
         subtotal: '[data-test="subtotal-label"]',
         tax: '[data-test="tax-label"]',
-        total: '[data-test="total-label"]'
+        total: '[data-test="total-label"]',
+        errorMessage: '[data-test="error"]',
+        cancelButton: '[data-test="cancel"]'
     };
 
     verifyCheckoutPage() {
@@ -25,18 +27,24 @@ class CheckoutPage {
 
     fillCustomerInformation(customer) {
 
-        cy.get(this.selectors.firstName)
-            .should('be.visible')
-            .type(customer.firstName);
+    const fields = [
+        'firstName',
+        'lastName',
+        'postalCode'
+    ];
 
-        cy.get(this.selectors.lastName)
-            .should('be.visible')
-            .type(customer.lastName);
+    fields.forEach(field => {
 
-        cy.get(this.selectors.postalCode)
+        const input = cy.get(this.selectors[field])
             .should('be.visible')
-            .type(customer.postalCode);
-    }
+            .clear();
+
+        if (customer[field]) {
+            input.type(customer[field]);
+        }
+
+    });
+}
 
     clickContinue() {
         cy.get(this.selectors.continueButton)
@@ -112,6 +120,20 @@ class CheckoutPage {
             .and('be.enabled')
             .click();
     }
+    verifyErrorMessage(expectedMessage) {
+
+    cy.get(this.selectors.errorMessage)
+        .should('be.visible')
+        .and('contain.text', expectedMessage);
+}
+
+    cancelCheckout() {
+
+    cy.get(this.selectors.cancelButton)
+        .should('be.visible')
+        .and('be.enabled')
+        .click();
+}
 }
 
 export default new CheckoutPage();

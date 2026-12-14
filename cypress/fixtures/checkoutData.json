@@ -1,0 +1,19 @@
+{
+    "requiredFields": [
+        {
+            "id": "E2E-005.1",
+            "field": "firstName",
+            "expectedError": "First Name is required"
+        },
+        {
+            "id": "E2E-005.2",
+            "field": "lastName",
+            "expectedError": "Last Name is required"
+        },
+        {
+            "id": "E2E-005.3",
+            "field": "postalCode",
+            "expectedError": "Postal Code is required"
+        }
+    ]
+}
