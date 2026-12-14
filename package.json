@@ -4,13 +4,13 @@
   "description": "E2E and REST API Test Automation Framework using Cypress, POM and Service Object Model",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test:all",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "test:e2e": "cypress run --browser chrome --spec cypress/e2e/ui/purchase.cy.js",
-    "test:api": "cypress run --spec cypress/e2e/api/user.cy.js",
+    "test:e2e": "cypress run --browser chrome --spec \"cypress/e2e/ui/*/.cy.js\"",
+    "test:api": "cypress run --spec \"cypress/e2e/api/*/.cy.js\"",
     "test:all": "cypress run --browser chrome"
-  },
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
