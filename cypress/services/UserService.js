@@ -1,7 +1,10 @@
 
 class UserService {
 
-    baseUrl = 'https://petstore.swagger.io/v2';
+    get baseUrl() {
+    return Cypress.expose('apiBaseUrl') ||
+        'https://petstore.swagger.io/v2';
+}
 
     createUser(user) {
         return cy.request({
