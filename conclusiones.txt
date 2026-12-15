@@ -1,192 +1,242 @@
-CONCLUSIONES Y HALLAZGOS - AUTOMATIZACIÓN E2E Y API REST
+============================================================
+ CONCLUSIONES Y RESULTADOS DE AUTOMATIZACIÓN
+ SAUCEDEMO & SWAGGER PETSTORE
+ VERSIÓN 2.0
+============================================================
 
 1. OBJETIVO
+------------------------------------------------------------
 
-Validar el correcto funcionamiento del flujo de compra de dos productos en SauceDemo mediante pruebas funcionales automatizadas.
+Validar la calidad funcional de los flujos de compra de
+SauceDemo y los servicios REST de gestión de usuarios de
+Swagger Petstore, mediante una estrategia de automatización
+orientada a riesgos, mantenibilidad y trazabilidad.
 
-2. RESULTADOS DE EJECUCIÓN
+2. RESULTADOS GENERALES
+------------------------------------------------------------
 
-Fecha: 24/11/2026
-Herramienta: Cypress 16.3.0
-Navegador: Google Chrome
-Modo de ejecución: Headless
-Escenario: E2E-001
+Fecha de ejecución: 14/12/2026
 
-Casos ejecutados: 1
-Casos exitosos: 1
-Casos fallidos: 0
-Porcentaje de éxito: 100%
-Tiempo de ejecución aproximado: 5 segundos.
+Escenarios funcionales identificados: 17
+Pruebas ejecutables:                 12
+Pruebas E2E:                          8
+Pruebas API:                          4
+Pruebas aprobadas:                   12
+Pruebas fallidas:                     0
+Pruebas omitidas:                     0
+Tasa de aprobación:                100%
+
+Tiempo de ejecución local:          27 segundos.
+Tiempo de ejecución remota:         16 segundos.
+Duración total del pipeline:         1 minuto y 23 segundos.
+
+Las pruebas fueron ejecutadas satisfactoriamente en un
+ambiente local Windows y en un ambiente Linux mediante
+GitHub Actions.
+
+3. HALLAZGOS DE AUTOMATIZACIÓN E2E
+------------------------------------------------------------
+
+Se validó satisfactoriamente:
+
+- Autenticación de usuarios.
+- Manejo de credenciales inválidas.
+- Restricción de acceso para usuarios bloqueados.
+- Incorporación de dos productos al carrito.
+- Eliminación de productos del carrito.
+- Consistencia de los productos seleccionados.
+- Validación de campos obligatorios del checkout.
+- Cancelación del proceso de compra.
+- Finalización exitosa del flujo de compra.
+
+Durante las ejecuciones exitosas no se identificaron
+incumplimientos funcionales en los escenarios evaluados.
 
-Resultado: APROBADO.
+La incorporación de escenarios negativos permite ampliar
+la cobertura y reducir el riesgo de regresiones en los
+procesos de autenticación y compra.
 
-3. HALLAZGOS FUNCIONALES
+4. HALLAZGOS DE AUTOMATIZACIÓN API
+------------------------------------------------------------
 
-- La autenticación con credenciales válidas se realizó correctamente.
-- La aplicación permitió agregar dos productos al carrito.
-- Los productos y cantidades coincidieron con los datos seleccionados.
-- El formulario de compra permitió registrar la información requerida.
-- Las validaciones de consistencia de los valores monetarios fueron satisfactorias.
-- La compra finalizó correctamente, mostrando el mensaje "Thank you for your order!".
+Se validaron los servicios REST correspondientes al
+ciclo de vida de un usuario:
 
-No se identificaron defectos funcionales que impidieran completar el escenario evaluado.
+- Creación de usuario.
+- Consulta de usuario.
+- Actualización de información.
+- Verificación de los datos actualizados.
+- Eliminación de usuario.
+- Verificación posterior a la eliminación.
 
-4. HALLAZGOS TÉCNICOS
+Adicionalmente, se incorporaron:
+
+- Consulta de usuarios inexistentes.
+- Eliminación de usuarios inexistentes.
+- Validación de códigos de respuesta HTTP.
+- Validación del contenido de las respuestas.
+- Validación de contratos mediante JSON Schema y AJV.
+- Limpieza de datos utilizados en la prueba de contrato.
 
-Durante las ejecuciones interactivas se observaron solicitudes externas de telemetría que no afectaron el resultado del escenario automatizado.
+Los escenarios negativos permitieron verificar el
+comportamiento esperado ante recursos inexistentes,
+incluyendo respuestas HTTP 404.
 
-Se recomienda revisar dichas solicitudes para determinar su causa e impacto, sin clasificarlas como defectos funcionales hasta contar con información adicional.
+La validación de contratos permite detectar cambios
+estructurales en las respuestas de los servicios REST.
 
-5. CONCLUSIONES
+5. HALLAZGOS DE SEGURIDAD
+------------------------------------------------------------
 
-La implementación del patrón Page Object Model permitió organizar los componentes de automatización, facilitar su reutilización y mejorar la mantenibilidad del código.
+Durante el análisis inicial de dependencias se
+identificaron cuatro vulnerabilidades reportadas por
+npm audit:
 
-La separación de los datos de prueba mediante archivos JSON permite incorporar nuevos conjuntos de información sin modificar directamente la lógica del escenario.
+- 1 vulnerabilidad crítica.
+- 3 vulnerabilidades altas.
 
-El uso de atributos data-test proporcionó localizadores específicos y facilitó la interacción con los elementos de la aplicación.
+Se aplicaron actualizaciones controladas de dependencias
+y se ejecutaron nuevamente las pruebas de regresión.
 
-Las aserciones implementadas permitieron validar tanto la navegación como las reglas funcionales del flujo de compra.
+Resultado posterior a la remediación:
 
-La integración de Mochawesome permitió generar reportes HTML y evidencias que facilitan la trazabilidad y el análisis de resultados.
+Vulnerabilidades reportadas por npm audit local: 0.
 
-El escenario automatizado cumplió satisfactoriamente con los requisitos funcionales establecidos para el ejercicio E2E.
+Se incorporó un Quality Gate de seguridad dentro del
+pipeline de integración continua, orientado a detectar
+vulnerabilidades altas y críticas en las dependencias.
 
-6. RECOMENDACIONES
+Este análisis corresponde a las dependencias del
+framework y no constituye una auditoría integral de
+seguridad de las aplicaciones evaluadas.
 
-- Incorporar escenarios negativos de autenticación.
-- Validar campos obligatorios del formulario de compra.
-- Incorporar escenarios de eliminación de productos del carrito.
-- Ampliar la cobertura mediante pruebas parametrizadas.
-- Incorporar la ejecución automatizada en un pipeline CI/CD.
-- Ejecutar pruebas de compatibilidad en diferentes navegadores.
+6. ARQUITECTURA Y MANTENIBILIDAD
+------------------------------------------------------------
 
-7. LIMITACIONES
+La implementación utiliza los siguientes patrones
+y buenas prácticas:
+
+- Page Object Model para interfaces web.
+- Service Object Model para servicios REST.
+- Separación de responsabilidades.
+- Centralización de selectores.
+- Reutilización de métodos.
+- Datos de prueba mediante fixtures.
+- Pruebas parametrizadas.
+- Generación de datos dinámicos.
+- Configuración centralizada de ambientes.
+- Validación de contratos JSON.
+- Generación automática de evidencias.
+
+Estas prácticas facilitan el mantenimiento, la
+escalabilidad y la incorporación de nuevos escenarios,
+reduciendo la duplicación de código.
+
+7. INTEGRACIÓN CONTINUA
+------------------------------------------------------------
+
+Se implementó un pipeline mediante GitHub Actions para
+automatizar las actividades de aseguramiento de calidad.
 
-Los resultados corresponden exclusivamente al escenario funcional evaluado y no representan una certificación integral de la calidad de la aplicación.
+El pipeline incluye:
 
-La ejecución depende de la disponibilidad del ambiente público de SauceDemo.
-8. RESULTADOS DE AUTOMATIZACIÓN API – SWAGGER PETSTORE
+- Instalación de dependencias.
+- Verificación de Cypress.
+- Análisis de seguridad.
+- Ejecución de pruebas E2E y API.
+- Generación de reportes.
+- Publicación de evidencias como artefactos.
 
-Fecha de ejecución: 24/11/2026
-Herramienta: Cypress 16.3.0
-Modo de ejecución: Headless
+Resultado de la ejecución verificada: SUCCESS.
 
-Escenarios automatizados: 1
-Operaciones REST evaluadas: 6
-Escenarios exitosos: 1
-Escenarios fallidos: 0
-Porcentaje de éxito: 100%
-Tiempo de ejecución aproximado: 1 segundo.
+Pruebas aprobadas en integración continua: 12 de 12.
 
-Resultado: APROBADO.
+Ejecución de referencia:
 
-9. HALLAZGOS FUNCIONALES API
+https://github.com/vzambrano24/qa-automation-e2e-api/actions/runs/49423081535
 
-- La creación del usuario se realizó correctamente.
-- La consulta permitió recuperar la información registrada.
-- El servicio permitió actualizar el nombre y correo electrónico.
-- La consulta posterior permitió verificar la persistencia de los cambios.
-- La eliminación del usuario se ejecutó satisfactoriamente.
-- La consulta posterior a la eliminación permitió validar que el usuario ya no se encontraba disponible.
-- No se identificaron defectos funcionales que impidieran completar el escenario evaluado.
+8. COMPARACIÓN DE VERSIONES
+------------------------------------------------------------
 
-10. HALLAZGOS TÉCNICOS API
+Indicador                  V1.0         V2.0
+------------------------------------------------------------
+Pruebas ejecutables          2           12
+Escenarios negativos        Limitados   Ampliados
+Contratos JSON               No          Sí
+Integración continua         No          Sí
+Quality Gate                 No          Sí
+Matriz de trazabilidad       No          Sí
+Reportes automatizados       Sí          Sí
 
-La generación dinámica de identificadores y nombres de usuario reduce el riesgo de conflictos con registros existentes en el ambiente público.
+La cantidad de pruebas ejecutables se incrementó en
+un 500%, pasando de 2 a 12 pruebas.
 
-La automatización permitió validar los códigos de respuesta HTTP y el contenido de las respuestas.
+El incremento corresponde al número de pruebas
+ejecutables y no representa un porcentaje de cobertura
+total de las aplicaciones.
 
-Se generaron seis archivos JSON con información de las solicitudes y respuestas, proporcionando trazabilidad de las operaciones realizadas.
+9. GESTIÓN DE RIESGOS Y TRAZABILIDAD
+------------------------------------------------------------
 
-El enmascaramiento de contraseñas en los archivos de evidencia permite reducir la exposición de información sensible.
+Se incorporó una matriz de trazabilidad que relaciona
+los requerimientos funcionales con los escenarios de
+prueba, prioridades, archivos de implementación y
+resultados de ejecución.
 
-11. CONCLUSIONES DE AUTOMATIZACIÓN API
+Se priorizaron los procesos de autenticación, compra
+e integridad de datos de los servicios REST.
 
-El patrón Service Object Model permitió centralizar la comunicación con los servicios REST y facilitar la reutilización de los métodos HTTP.
+La matriz se encuentra disponible en:
 
-La separación de los datos y la lógica de pruebas favorece la mantenibilidad y escalabilidad del framework.
+docs/traceability-matrix.md
 
-La implementación de validaciones posteriores a la actualización y eliminación permitió comprobar la consistencia de la información durante el ciclo de vida del usuario.
+10. RIESGOS Y LIMITACIONES
+------------------------------------------------------------
 
-12. CONCLUSIONES GENERALES DEL PROYECTO
+- Dependencia de aplicaciones públicas externas.
+- Posible indisponibilidad temporal de servicios.
+- Cambios externos en interfaces y contratos.
+- Uso de infraestructura compartida en Petstore.
+- Retención limitada de artefactos de integración continua.
+- Cobertura limitada al alcance funcional seleccionado.
 
-Se implementó un framework de automatización utilizando Cypress y JavaScript, integrando pruebas funcionales E2E y pruebas de servicios REST.
+Los resultados obtenidos corresponden a las ejecuciones
+realizadas y no garantizan la ausencia total de defectos.
 
-Se aplicaron los patrones Page Object Model y Service Object Model, promoviendo la separación de responsabilidades y reutilización del código.
+11. RECOMENDACIONES DE MEJORA CONTINUA
+------------------------------------------------------------
 
-Los dos escenarios automatizados fueron ejecutados satisfactoriamente de manera individual, cumpliendo con los requisitos funcionales solicitados.
+- Incorporar pruebas de rendimiento según riesgos.
+- Ampliar la cobertura de contratos de servicios.
+- Implementar pruebas de seguridad especializadas.
+- Incorporar ejecución en múltiples navegadores.
+- Monitorear la estabilidad de las pruebas automatizadas.
+- Fortalecer la gestión de datos y ambientes de prueba.
+- Evaluar herramientas de inteligencia artificial para
+  apoyar el diseño y mantenimiento de pruebas, con
+  revisión humana de los resultados.
 
-La generación de reportes HTML, videos, capturas de pantalla y evidencias JSON proporciona trazabilidad de las ejecuciones realizadas.
+12. CONCLUSIÓN FINAL
+------------------------------------------------------------
 
-13. RECOMENDACIONES DE MEJORA
+La solución implementada cumple con los escenarios
+funcionales seleccionados para la evaluación técnica.
 
-- Incorporar pruebas negativas de servicios REST.
-- Implementar validaciones de contratos mediante JSON Schema.
-- Ampliar la cobertura funcional de ambos sistemas.
-- Incorporar pruebas de seguridad y rendimiento según los riesgos identificados.
-- Integrar la automatización en pipelines CI/CD.
-- Implementar estrategias de gestión de ambientes y datos de prueba.
+La evolución del framework permitió ampliar la cobertura
+de escenarios positivos y negativos, incorporar
+validaciones de contratos, remediar vulnerabilidades
+reportadas en las dependencias e integrar controles
+automatizados de calidad.
 
-14. LIMITACIONES
+La ejecución satisfactoria de las 12 pruebas en ambientes
+local y remoto proporciona evidencia de reproducibilidad
+del framework para las condiciones evaluadas.
 
-Los resultados corresponden exclusivamente a los escenarios evaluados.
+La estrategia implementada contribuye a la detección
+temprana de defectos, reducción del riesgo de regresiones,
+mantenibilidad y mejora continua del proceso de calidad.
 
-Los ambientes utilizados son públicos y compartidos, por lo que su disponibilidad y estabilidad dependen de servicios externos.
+AUTORA:
+Victoria Zambrano
 
-Los tiempos registrados corresponden a ejecuciones funcionales y no constituyen resultados de pruebas de rendimiento.
-
-15. RESULTADOS DE EJECUCIÓN CONSOLIDADA
-
-Fecha de ejecución: 24/11/2026
-Herramienta: Cypress 16.3.0
-Navegador: Google Chrome
-Modo de ejecución: Headless
-
-Escenarios ejecutados: 2
-Escenarios aprobados: 2
-Escenarios fallidos: 0
-Porcentaje de éxito: 100%
-
-Tiempo de ejecución API: 1.5 segundos.
-Tiempo de ejecución E2E: 6.9 segundos.
-Tiempo total aproximado: 8 segundos.
-
-Se generó satisfactoriamente el reporte HTML consolidado mediante Mochawesome.
-
-Durante la revisión estática se identificó una importación duplicada en el archivo de soporte e2e.js, la cual fue corregida. Posteriormente se ejecutaron nuevamente ambos escenarios, obteniendo resultados satisfactorios.
-
-Resultado final: APROBADO.
-16. ANÁLISIS DE SEGURIDAD DE DEPENDENCIAS (SCA)
-
-Como parte de la revisión de calidad del framework, se realizó un análisis de las dependencias mediante npm audit.
-
-Durante el análisis se identificaron vulnerabilidades de severidad moderada y alta asociadas a dependencias transitivas utilizadas por el generador de reportes Mochawesome.
-
-Se aplicó una estrategia de actualización controlada mediante la propiedad overrides de package.json, estableciendo las siguientes versiones:
-
-- minimatch: 11.0.5
-- glob: 14.0.6
-- serialize-javascript: 7.1.4
-
-Posteriormente, se realizaron las siguientes actividades:
-
-- Verificación del árbol de dependencias.
-- Ejecución de un nuevo análisis mediante npm audit.
-- Verificación de la instalación de Cypress.
-- Ejecución de pruebas de regresión E2E y API.
-- Generación del reporte consolidado.
-
-RESULTADOS FINALES
-
-Vulnerabilidades reportadas por npm audit: 0.
-Escenarios ejecutados: 2.
-Escenarios aprobados: 2.
-Escenarios fallidos: 0.
-Porcentaje de éxito: 100%.
-Tiempo aproximado de ejecución: 7 segundos.
-
-La actualización de las dependencias no afectó los escenarios automatizados ni la generación del reporte consolidado.
-
-Se recomienda realizar revisiones periódicas de las dependencias y verificar la compatibilidad de las actualizaciones mediante pruebas de regresión.
-
-Los resultados del análisis de seguridad corresponden a las dependencias evaluadas en la fecha de ejecución y no constituyen una certificación integral de seguridad.
+============================================================
