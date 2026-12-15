@@ -6,7 +6,9 @@ class CartPage {
         cartItem: '[data-test="inventory-item"]',
         productName: '[data-test="inventory-item-name"]',
         quantity: '[data-test="item-quantity"]',
-        checkoutButton: '[data-test="checkout"]'
+        checkoutButton: '[data-test="checkout"]',
+        removeButton: 'button[data-test^="remove-"]',
+        cartBadge: '[data-test="shopping-cart-badge"]'
     };
 
     verifyCartPage() {
@@ -46,6 +48,26 @@ class CartPage {
             .and('be.enabled')
             .click();
     }
+    removeProduct(productName) {
+
+    cy.contains(this.selectors.productName, productName)
+        .closest(this.selectors.cartItem)
+        .find(this.selectors.removeButton)
+        .should('be.visible')
+        .click();
+}
+
+    verifyProductRemoved(productName) {
+
+    cy.contains(this.selectors.productName, productName)
+        .should('not.exist');
+}
+
+    verifyCartCount(expectedCount) {
+
+    cy.get(this.selectors.cartBadge)
+        .should('have.text', String(expectedCount));
+}
 }
 
 export default new CartPage();

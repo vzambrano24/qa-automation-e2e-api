@@ -1,0 +1,17 @@
+{
+  "executionDate": "2026-12-15T00:05:00.071Z",
+  "request": {
+    "method": "GET",
+    "url": "https://petstore.swagger.io/v2/user/qa_nonexistent_1797293099953_9553",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "durationMs": 104,
+    "body": {
+      "code": 1,
+      "type": "error",
+      "message": "User not found"
+    }
+  }
+}

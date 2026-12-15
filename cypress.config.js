@@ -20,6 +20,9 @@ module.exports = defineConfig({
     inlineAssets: true,
     saveAllAttempts: false
   },
+ expose: {
+    apiBaseUrl: 'https://petstore.swagger.io/v2'
+},
   e2e: {
 
     baseUrl: "https://www.saucedemo.com/",

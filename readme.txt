@@ -1,191 +1,303 @@
-PROYECTO DE AUTOMATIZACIÓN DE PRUEBAS E2E Y API REST
-SAUCEDEMO & SWAGGER PETSTORE
+============================================================
+ PROYECTO DE AUTOMATIZACIÓN DE PRUEBAS E2E Y API REST
+ SAUCEDEMO & SWAGGER PETSTORE
+ VERSIÓN 2.0
+============================================================
 
-1. OBJETIVO
+1. DESCRIPCIÓN DEL PROYECTO
+------------------------------------------------------------
 
-Automatizar el flujo funcional de compra de dos productos en la plataforma SauceDemo, validando desde la autenticación del usuario hasta la confirmación exitosa del pedido.
+Framework de automatización de pruebas funcionales E2E y
+servicios API REST, desarrollado con Cypress, aplicando
+buenas prácticas de ingeniería de software, mantenibilidad,
+reutilización, trazabilidad y gestión de riesgos.
+
+Ejercicios seleccionados:
+
+- Automatización E2E: Opción 2 - SauceDemo.
+- Automatización API: Opción 3 - Swagger Petstore.
 
 2. TECNOLOGÍAS UTILIZADAS
+------------------------------------------------------------
 
-- Node.js v26.13.1
-- NPM 11.20.0
+- Node.js 26.13.1
 - Cypress 16.3.0
 - JavaScript
-- Page Object Model (POM)
+- Chrome
+- JSON Schema
+- AJV
 - Mochawesome Reporter
-- Visual Studio Code
-- Google Chrome
-- Git
+- Git y GitHub
+- GitHub Actions
+- npm Audit
 
-3. PRERREQUISITOS
+3. PATRONES Y BUENAS PRÁCTICAS
+------------------------------------------------------------
 
-- Tener instalado Node.js y NPM en versiones compatibles con Cypress.
-- Tener instalado Google Chrome.
-- Contar con conexión a Internet.
-- Disponibilidad de la aplicación https://www.saucedemo.com/
+- Page Object Model (POM).
+- Service Object Model.
+- Separación de responsabilidades.
+- Reutilización de componentes.
+- Centralización de selectores.
+- Datos de prueba mediante fixtures.
+- Pruebas parametrizadas (Data-Driven Testing).
+- Validación de contratos JSON.
+- Generación de datos dinámicos.
+- Limpieza de datos de prueba.
+- Configuración centralizada de ambientes.
+- Trazabilidad basada en riesgos.
+- Integración continua.
+- Quality Gate de seguridad de dependencias.
 
-4. INSTALACIÓN DEL PROYECTO
+4. ESTRUCTURA DEL PROYECTO
+------------------------------------------------------------
 
-Abrir una terminal en la carpeta raíz del proyecto y ejecutar:
+qa-automation-e2e-api/
+|
+|-- .github/
+|   |-- workflows/
+|       |-- qa-automation.yml
+|
+|-- cypress/
+|   |-- e2e/
+|   |   |-- api/
+|   |   |   |-- user.cy.js
+|   |   |   |-- userNegative.cy.js
+|   |   |   |-- userContract.cy.js
+|   |   |-- ui/
+|   |       |-- purchase.cy.js
+|   |       |-- login.cy.js
+|   |       |-- cart.cy.js
+|   |       |-- checkout.cy.js
+|   |-- fixtures/
+|   |-- pages/
+|   |-- services/
+|   |-- schemas/
+|   |-- support/
+|   |-- utils/
+|   |-- evidence/
+|   |-- reports/
+|   |-- screenshots/
+|   |-- videos/
+|
+|-- docs/
+|   |-- traceability-matrix.md
+|
+|-- .gitignore
+|-- cypress.config.js
+|-- package.json
+|-- package-lock.json
+|-- readme.txt
+|-- conclusiones.txt
+
+5. REQUISITOS PREVIOS
+------------------------------------------------------------
+
+- Node.js compatible con las dependencias del proyecto.
+  Versión utilizada: 26.13.1.
+- npm.
+- Git.
+- Google Chrome.
+- Conexión a Internet.
+
+6. INSTALACIÓN DEL PROYECTO
+------------------------------------------------------------
+
+Paso 1. Clonar el repositorio:
+
+git clone https://github.com/vzambrano24/qa-automation-e2e-api.git
+
+Paso 2. Ingresar al directorio:
+
+cd qa-automation-e2e-api
+
+Paso 3. Instalar las dependencias:
 
 npm ci
 
-Verificar la instalación de Cypress:
+Paso 4. Instalar y verificar Cypress:
 
+npx cypress install
 npx cypress verify
 
-5. EJECUCIÓN DE LAS PRUEBAS
+7. EJECUCIÓN DE PRUEBAS
+------------------------------------------------------------
 
-Para ejecutar las pruebas en modo interactivo:
-
-npm run cy:open
-
-Seleccionar E2E Testing, Google Chrome y el archivo purchase.cy.js.
-
-Para ejecutar las pruebas en modo headless:
-
-npm run test:e2e
-
-6. ARQUITECTURA DEL PROYECTO
-
-El proyecto implementa el patrón de diseño Page Object Model, separando los localizadores, acciones, datos y escenarios de prueba.
-
-- cypress/pages: contiene los Page Objects.
-- cypress/fixtures: contiene los datos de prueba en formato JSON.
-- cypress/e2e/ui: contiene el escenario automatizado.
-- cypress/support: contiene las configuraciones de soporte.
-- cypress.config.js: contiene la configuración general de Cypress.
-
-7. ESCENARIO AUTOMATIZADO
-
-ID: E2E-001
-
-Nombre: Compra exitosa de dos productos.
-
-Flujo funcional:
-
-- Autenticación con credenciales válidas.
-- Selección de dos productos.
-- Validación del contador del carrito.
-- Visualización y validación de productos y cantidades.
-- Registro de información del cliente.
-- Validación del resumen de compra.
-- Validación de la consistencia del subtotal, impuestos y total.
-- Finalización de la compra.
-- Validación del mensaje "Thank you for your order!".
-
-8. REPORTES Y EVIDENCIAS
-
-Las evidencias se generan automáticamente en las siguientes rutas:
-
-- Reporte HTML: cypress/reports/index.html
-- Capturas de pantalla: cypress/screenshots/
-- Video de ejecución: cypress/videos/
-
-Para visualizar el reporte, abrir el archivo index.html en un navegador.
-
-9. BUENAS PRÁCTICAS
-
-- Separación de responsabilidades mediante POM.
-- Reutilización de métodos.
-- Parametrización de datos de prueba.
-- Uso de localizadores mediante atributos data-test.
-- Aserciones funcionales en cada etapa.
-- Uso de esperas y reintentos nativos de Cypress.
-- Generación automática de evidencias.
-- Aislamiento de pruebas.
-
-10. CONSIDERACIONES
-
-El proyecto utiliza datos ficticios y credenciales públicas de demostración. La ejecución depende de la disponibilidad de la aplicación SauceDemo.
-11. AUTOMATIZACIÓN DE SERVICIOS REST – SWAGGER PETSTORE
-
-OBJETIVO
-
-Automatizar y validar el ciclo de vida de un usuario mediante los servicios REST proporcionados por Swagger Petstore.
-
-URL de documentación:
-https://petstore.swagger.io/
-
-URL base de servicios:
-https://petstore.swagger.io/v2
-
-12. ARQUITECTURA DE AUTOMATIZACIÓN API
-
-Se implementó el patrón Service Object Model para separar la comunicación con los servicios REST de la lógica de los escenarios de prueba.
-
-- cypress/services/UserService.js: centraliza las solicitudes HTTP.
-- cypress/fixtures/userData.json: contiene los datos de prueba.
-- cypress/e2e/api/user.cy.js: contiene el escenario automatizado.
-- cypress/utils/EvidenceUtils.js: administra la generación de evidencias y el enmascaramiento de contraseñas.
-- cypress/evidence/api/: contiene las solicitudes y respuestas en formato JSON.
-
-13. ESCENARIOS Y VALIDACIONES API
-
-API-001: Crear un usuario mediante POST.
-Resultado esperado: HTTP 200.
-
-API-002: Consultar el usuario creado mediante GET.
-Resultado esperado: HTTP 200 y coincidencia de los datos registrados.
-
-API-003: Actualizar el nombre y correo electrónico mediante PUT.
-Resultado esperado: HTTP 200.
-
-API-004: Consultar el usuario actualizado mediante GET.
-Resultado esperado: HTTP 200 y coincidencia de los datos modificados.
-
-API-005: Eliminar el usuario mediante DELETE.
-Resultado esperado: HTTP 200.
-
-API-006: Verificar la eliminación mediante GET.
-Resultado esperado: HTTP 404.
-
-Las seis operaciones se ejecutan dentro de un escenario integral de ciclo de vida del usuario.
-
-14. EJECUCIÓN DE PRUEBAS API
-
-Para ejecutar únicamente la automatización de servicios REST:
-
-npm run test:api
-
-Para ejecutar conjuntamente las pruebas E2E y API:
+7.1. Ejecutar todas las pruebas E2E y API:
 
 npm run test:all
 
-Para ejecutar las pruebas de manera interactiva:
+7.2. Ejecutar únicamente las pruebas E2E:
 
-npm run cy:open
+npm run test:e2e
 
-Seleccionar el archivo user.cy.js para APIs o purchase.cy.js para E2E.
+7.3. Ejecutar únicamente las pruebas API:
 
-15. EVIDENCIAS DE SERVICIOS REST
+npm run test:api
 
-Cada operación genera un archivo JSON que contiene:
+7.4. Abrir Cypress en modo interactivo:
 
-- Fecha y hora de ejecución.
-- Método HTTP.
-- URL del servicio.
-- Datos de entrada.
-- Código de respuesta HTTP.
-- Tiempo de respuesta en milisegundos.
-- Cuerpo de la respuesta.
+npx cypress open
 
-Las contraseñas se enmascaran en los archivos JSON de evidencias.
+7.5. Ejecutar análisis de seguridad:
 
-16. BUENAS PRÁCTICAS DE AUTOMATIZACIÓN API
+npm audit
 
-- Separación de responsabilidades.
-- Reutilización de servicios REST.
-- Generación dinámica de identificadores y nombres de usuario.
-- Parametrización de datos de prueba.
-- Validación de códigos HTTP.
-- Validación del contenido de las respuestas.
-- Limpieza de datos mediante afterEach.
-- Captura automática de evidencias.
-- Validación de persistencia y eliminación de información.
+7.6. Verificar el Quality Gate de seguridad:
 
-17. CONSIDERACIONES GENERALES
+npm audit --audit-level=high
 
-El proyecto integra la automatización funcional E2E y la automatización de servicios REST en un único framework Cypress.
+8. COBERTURA DE AUTOMATIZACIÓN E2E
+------------------------------------------------------------
 
-La ejecución depende de la disponibilidad de los ambientes públicos SauceDemo y Swagger Petstore. Se utilizan datos de prueba ficticios.
+Aplicación:
+https://www.saucedemo.com/
+
+E2E-001: Flujo completo de compra.
+E2E-002: Autenticación con credenciales inválidas.
+E2E-003: Autenticación con usuario bloqueado.
+E2E-004: Eliminación de producto del carrito.
+E2E-005.1: Validación de nombre obligatorio.
+E2E-005.2: Validación de apellido obligatorio.
+E2E-005.3: Validación de código postal obligatorio.
+E2E-006: Cancelación del proceso de compra.
+
+9. COBERTURA DE AUTOMATIZACIÓN API
+------------------------------------------------------------
+
+API:
+https://petstore.swagger.io/v2
+
+API-001: Crear usuario.
+API-002: Consultar usuario creado.
+API-003: Actualizar usuario.
+API-004: Consultar usuario actualizado.
+API-005: Eliminar usuario.
+API-006: Verificar eliminación del usuario.
+API-007: Consultar usuario inexistente.
+API-008: Eliminar usuario inexistente.
+API-009: Validar contrato JSON mediante AJV.
+
+Los escenarios API-001 a API-006 se ejecutan dentro de una
+única prueba automatizada del ciclo de vida del usuario.
+
+10. REPORTES Y EVIDENCIAS
+------------------------------------------------------------
+
+Reporte HTML:
+
+cypress/reports/index.html
+
+Capturas de pantalla:
+
+cypress/screenshots/
+
+Videos de ejecución:
+
+cypress/videos/
+
+Evidencias de solicitudes y respuestas API:
+
+cypress/evidence/api/
+
+Evidencias de seguridad:
+
+cypress/evidence/security/
+
+Matriz de trazabilidad:
+
+docs/traceability-matrix.md
+
+Los reportes se regeneran durante las ejecuciones.
+Para obtener el reporte consolidado, ejecutar test:all.
+
+11. INTEGRACIÓN CONTINUA
+------------------------------------------------------------
+
+El proyecto incorpora un pipeline de GitHub Actions que
+permite ejecutar automáticamente las pruebas ante cambios
+en las ramas configuradas y solicitudes de integración.
+
+El pipeline incluye:
+
+- Descarga del código fuente.
+- Configuración de Node.js.
+- Instalación reproducible de dependencias.
+- Verificación de Cypress.
+- Quality Gate de seguridad.
+- Ejecución de pruebas E2E y API.
+- Publicación de reportes y evidencias.
+
+Los artefactos generados se encuentran disponibles en la
+sección Actions de GitHub durante 15 días.
+
+Nombre del artefacto:
+
+qa-automation-evidence
+
+12. RESULTADOS DE EJECUCIÓN
+------------------------------------------------------------
+
+Fecha: 14/12/2026
+
+Escenarios funcionales identificados: 17
+Pruebas ejecutables en Cypress:      12
+Pruebas E2E:                         8
+Pruebas API:                         4
+Pruebas aprobadas:                  12
+Pruebas fallidas:                    0
+Pruebas omitidas:                    0
+Tasa de aprobación:               100%
+
+Ejecución local (Windows):          27 segundos.
+Ejecución remota (Linux):           16 segundos.
+Duración total del pipeline:        1 minuto y 23 segundos.
+
+Vulnerabilidades reportadas por npm audit local: 0.
+
+Estado del pipeline: SUCCESS.
+
+Evidencia de integración continua:
+
+https://github.com/vzambrano24/qa-automation-e2e-api/actions/runs/49423081535
+
+13. MEJORAS INCORPORADAS EN LA VERSIÓN 2.0
+------------------------------------------------------------
+
+- Ampliación de 2 a 12 pruebas ejecutables.
+- Incorporación de escenarios negativos de autenticación.
+- Validaciones de gestión del carrito.
+- Validaciones parametrizadas de campos obligatorios.
+- Cancelación del proceso de compra.
+- Validaciones negativas de servicios REST.
+- Validación de contratos mediante JSON Schema y AJV.
+- Remediación de vulnerabilidades de dependencias.
+- Configuración de integración continua.
+- Quality Gate de seguridad.
+- Publicación automática de evidencias.
+- Matriz de trazabilidad basada en riesgos.
+
+14. RIESGOS Y LIMITACIONES
+------------------------------------------------------------
+
+Las pruebas utilizan aplicaciones públicas externas, por
+lo que su disponibilidad, comportamiento y estabilidad
+pueden afectar los resultados de ejecución.
+
+Swagger Petstore utiliza infraestructura compartida.
+Se recomienda utilizar datos dinámicos y evitar información
+personal o credenciales reales.
+
+La cobertura corresponde a los escenarios definidos para
+esta evaluación y no representa una certificación completa
+de las aplicaciones.
+
+15. AUTORÍA
+------------------------------------------------------------
+
+Victoria Zambrano
+
+Repositorio:
+https://github.com/vzambrano24/qa-automation-e2e-api
+
+============================================================

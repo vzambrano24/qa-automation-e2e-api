@@ -1,0 +1,57 @@
+name: QA Automation - E2E and API
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa-automation:
+    name: Automated Quality Assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26.13.1'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify Cypress
+        run: |
+          npx cypress install
+          npx cypress verify
+
+      - name: Security audit - Quality Gate
+        run: npm audit --audit-level=high
+
+      - name: Execute E2E and API tests
+        run: npm run test:all
+
+      - name: Upload automation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qa-automation-evidence
+          path: |
+            cypress/reports/
+            cypress/screenshots/
+            cypress/videos/
+            cypress/evidence/
+          retention-days: 15
+          if-no-files-found: warn

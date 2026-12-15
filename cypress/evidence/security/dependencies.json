@@ -2,6 +2,11 @@
   "version": "1.0.0",
   "name": "qa-automation-e2e-api",
   "dependencies": {
+    "ajv": {
+      "version": "8.20.0",
+      "resolved": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+      "overridden": false
+    },
     "cypress-mochawesome-reporter": {
       "version": "5.0.0",
       "resolved": "https://registry.npmjs.org/cypress-mochawesome-reporter/-/cypress-mochawesome-reporter-5.0.0.tgz",
@@ -23,21 +28,35 @@
                   "overridden": true,
                   "dependencies": {
                     "minimatch": {
-                      "version": "11.0.5"
+                      "version": "11.0.13"
                     }
                   }
                 },
                 "minimatch": {
-                  "version": "11.0.5",
-                  "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.5.tgz",
-                  "overridden": true
-                },
-                "serialize-javascript": {
-                  "version": "7.1.4",
-                  "resolved": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.4.tgz",
+                  "version": "11.0.13",
+                  "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.13.tgz",
                   "overridden": true
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "cypress": {
+      "version": "16.3.0",
+      "resolved": "https://registry.npmjs.org/cypress/-/cypress-16.3.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "execa": {
+          "version": "4.1.0",
+          "resolved": "https://registry.npmjs.org/execa/-/execa-4.1.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "cross-spawn": {
+              "version": "7.1.2",
+              "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+              "overridden": true
             }
           }
         }
