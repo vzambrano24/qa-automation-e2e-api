@@ -1,0 +1,13 @@
+{
+  "executionDate": "2026-12-15T00:05:00.255Z",
+  "request": {
+    "method": "DELETE",
+    "url": "https://petstore.swagger.io/v2/user/qa_nonexistent_1797293100144_3073",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "durationMs": 105,
+    "body": ""
+  }
+}

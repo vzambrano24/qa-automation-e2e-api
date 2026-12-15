@@ -1,16 +1,16 @@
 {
-  "executionDate": "2026-11-24T22:55:55.375Z",
+  "executionDate": "2026-12-15T00:04:54.014Z",
   "request": {
     "method": "GET",
-    "url": "https://petstore.swagger.io/v2/user/qa_user_1795560954280",
+    "url": "https://petstore.swagger.io/v2/user/qa_user_1797293092512",
     "body": null
   },
   "response": {
     "status": 200,
-    "durationMs": 100,
+    "durationMs": 139,
     "body": {
-      "id": 1795560954280,
-      "username": "qa_user_1795560954280",
+      "id": 1797293092512,
+      "username": "qa_user_1797293092512",
       "firstName": "PruebaUser",
       "lastName": "Zambrano",
       "email": "vicky@example.com",
